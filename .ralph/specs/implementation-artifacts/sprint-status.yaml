@@ -1,0 +1,111 @@
+# generated: 2025-03-05
+# project: QuadOps
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: "2025-03-05"
+project: QuadOps
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  epic-1: in-progress
+  1-1-scaffold-desktop-application: review
+  1-2-backend-server-and-health-check: backlog
+  1-3-session-based-login: backlog
+  1-4-role-based-access-control-rbac: backlog
+  1-5-version-check-and-update-notification: backlog
+  1-6-application-shell-and-sidebar-navigation: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-fleet-records-crud-and-search: backlog
+  2-2-fleet-status-and-location: backlog
+  2-3-log-repairs-and-link-invoices-for-fleet: backlog
+  2-4-fleet-views-and-drill-down: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-equipment-records-crud-and-search: backlog
+  3-2-equipment-status-and-links-to-personnel-projects-or-clients: backlog
+  3-3-log-repairs-and-link-invoices-for-equipment: backlog
+  3-4-equipment-views-and-drill-down: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-personnel-records-crud-and-search: backlog
+  4-2-safety-training-and-certifications-with-expiry-dates: backlog
+  4-3-hr-items-and-track-to-resolution: backlog
+  4-4-personnel-availability-or-status: backlog
+  4-5-personnel-views-and-drill-down: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-expiry-notifications-for-training-and-certifications: backlog
+  5-2-view-upcoming-renewals-and-track-to-completion: backlog
+  5-3-configure-notification-preferences-for-renewal-alerts: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-contacts-and-accounts-crud-and-search: backlog
+  6-2-client-specific-site-rules-per-account: backlog
+  6-3-link-client-site-rules-to-personnel-for-compliance-matching: backlog
+  6-4-link-contacts-and-accounts-to-quotes-equipment-or-projects: backlog
+  6-5-crm-views-and-drill-down: backlog
+  epic-6-retrospective: optional
+
+  epic-7: backlog
+  7-1-create-cost-estimates-and-quotes: backlog
+  7-2-link-quotes-to-fleet-equipment-personnel-or-crm-contacts: backlog
+  7-3-export-quotes-to-pdf: backlog
+  7-4-view-and-manage-quote-status: backlog
+  7-5-estimates-views-and-drill-down: backlog
+  epic-7-retrospective: optional
+
+  epic-8: backlog
+  8-1-view-field-reports-from-pwa-in-quadops: backlog
+  8-2-filter-and-search-field-reports: backlog
+  8-3-note-or-assign-follow-up-actions-on-field-reports: backlog
+  8-4-field-report-status-submitted-reviewed-requires-action: backlog
+  8-5-field-reports-views-and-drill-down: backlog
+  epic-8-retrospective: optional
+
+  epic-9: backlog
+  9-1-multi-user-simultaneous-use-shared-data: backlog
+  9-2-offline-cache-and-sync-when-back-online: backlog
+  9-3-conflict-resolution-when-same-data-changed-offline-and-online: backlog
+  9-4-record-history-audit-trail-for-traceability: backlog
+  9-5-add-notes-to-records-for-team-context: backlog
+  9-6-global-search-ctrl-k-all-sections: backlog
+  epic-9-retrospective: optional

@@ -1,0 +1,8 @@
+.ralph/logs/
+_bmad-output/
+node_modules/
+*.log
+.cursor/
+_bmad/
+bmalph/
+existing files/

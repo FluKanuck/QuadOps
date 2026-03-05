@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadOps - Design Direction Mockups</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; }
+    .tabs { display: flex; gap: 0; background: #1e3a5f; padding: 0 16px; overflow-x: auto; }
+    .tab { padding: 12px 20px; color: rgba(255,255,255,0.8); cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+    .tab:hover { color: white; }
+    .tab.active { color: white; border-bottom: 2px solid #0f766e; }
+    .mockup { display: none; padding: 24px; }
+    .mockup.active { display: block; }
+    .mockup-frame { max-width: 1000px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); overflow: hidden; }
+    .mockup-header { font-size: 0.85rem; color: #64748b; margin-bottom: 12px; padding: 0 4px; }
+    /* Direction 1: Sidebar Nav */
+    .d1 { display: flex; min-height: 420px; }
+    .d1-sidebar { width: 200px; background: #1e3a5f; color: white; padding: 16px 0; }
+    .d1-sidebar .nav-item { padding: 10px 16px; font-size: 0.9rem; border-left: 3px solid transparent; }
+    .d1-sidebar .nav-item.active { background: rgba(255,255,255,0.1); border-left-color: #0f766e; }
+    .d1-main { flex: 1; padding: 24px; }
+    .d1-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .d1-search { padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; width: 240px; font-size: 0.9rem; }
+    .d1-title { font-size: 1.25rem; font-weight: 600; color: #1e293b; }
+    .d1-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .d1-card { padding: 16px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .d1-card h4 { margin: 0 0 4px 0; font-size: 0.9rem; color: #1e3a5f; }
+    .d1-card p { margin: 0; font-size: 0.85rem; color: #64748b; }
+    /* Direction 2: Top Nav */
+    .d2 { min-height: 420px; }
+    .d2-topbar { background: #1e3a5f; color: white; padding: 12px 24px; display: flex; gap: 24px; align-items: center; }
+    .d2-logo { font-weight: 700; font-size: 1.1rem; }
+    .d2-nav { display: flex; gap: 8px; }
+    .d2-nav span { padding: 6px 12px; border-radius: 4px; font-size: 0.9rem; cursor: default; }
+    .d2-nav span.active { background: rgba(255,255,255,0.2); }
+    .d2-nav span:not(.active):hover { background: rgba(255,255,255,0.1); }
+    .d2-search { margin-left: auto; padding: 6px 12px; border-radius: 4px; background: rgba(255,255,255,0.1); border: none; color: white; width: 180px; font-size: 0.85rem; }
+    .d2-search::placeholder { color: rgba(255,255,255,0.6); }
+    .d2-main { padding: 24px; }
+    .d2-breadcrumb { font-size: 0.85rem; color: #64748b; margin-bottom: 16px; }
+    .d2-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .d2-table th { text-align: left; padding: 12px; background: #f8fafc; color: #475569; font-weight: 600; }
+    .d2-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    .d2-table .badge { padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+    .d2-table .badge-ok { background: #dcfce7; color: #166534; }
+    /* Direction 3: Compact Dashboard */
+    .d3 { min-height: 420px; }
+    .d3-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid #e2e8f0; }
+    .d3-logo { font-weight: 700; color: #1e3a5f; font-size: 1.1rem; }
+    .d3-nav { display: flex; gap: 4px; }
+    .d3-nav span { padding: 8px 16px; font-size: 0.9rem; color: #475569; border-radius: 6px; cursor: default; }
+    .d3-nav span.active { background: #1e3a5f; color: white; }
+    .d3-main { padding: 24px; display: grid; grid-template-columns: 1fr 300px; gap: 24px; }
+    .d3-content { }
+    .d3-sidebar { background: #f8fafc; border-radius: 8px; padding: 16px; border: 1px solid #e2e8f0; }
+    .d3-sidebar h4 { margin: 0 0 12px 0; font-size: 0.9rem; color: #1e293b; }
+    .d3-sidebar .item { padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; color: #475569; }
+    .d3-sidebar .item:last-child { border-bottom: none; }
+    .d3-sidebar .item .teal { color: #0f766e; font-weight: 500; }
+    /* Direction 4: Card-First Layout */
+    .d4 { min-height: 420px; }
+    .d4-bar { background: #1e3a5f; padding: 12px 24px; display: flex; align-items: center; gap: 24px; }
+    .d4-logo { color: white; font-weight: 700; }
+    .d4-nav { display: flex; gap: 16px; color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+    .d4-nav span.active { color: #0f766e; }
+    .d4-main { padding: 24px; }
+    .d4-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .d4-hero h2 { margin: 0 0 8px 0; font-size: 1.25rem; }
+    .d4-hero p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+    .d4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .d4-card { padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: white; }
+    .d4-card:hover { border-color: #0f766e; }
+    .d4-card h4 { margin: 0 0 4px 0; font-size: 0.95rem; color: #1e3a5f; }
+    .d4-card p { margin: 0; font-size: 0.85rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <div class="tab active" data-dir="1">1. Sidebar Nav</div>
+    <div class="tab" data-dir="2">2. Top Nav + Table</div>
+    <div class="tab" data-dir="3">3. Compact Dashboard</div>
+    <div class="tab" data-dir="4">4. Card-First</div>
+  </div>
+  <div id="dir1" class="mockup active">
+    <div class="mockup-header">Direction 1: Persistent sidebar — classic desktop layout, nav always visible</div>
+    <div class="mockup-frame">
+      <div class="d1">
+        <div class="d1-sidebar">
+          <div class="nav-item active">Fleet</div>
+          <div class="nav-item">Equipment</div>
+          <div class="nav-item">Personnel</div>
+          <div class="nav-item">CRM</div>
+          <div class="nav-item">Estimates</div>
+        </div>
+        <div class="d1-main">
+          <div class="d1-top">
+            <div class="d1-title">Fleet</div>
+            <input class="d1-search" type="text" placeholder="Search records..." readonly>
+          </div>
+          <div class="d1-cards">
+            <div class="d1-card"><h4>Vehicles</h4><p>12 registered</p></div>
+            <div class="d1-card"><h4>Renewals due</h4><p>3 this month</p></div>
+            <div class="d1-card"><h4>Recent repairs</h4><p>2 logged</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="dir2" class="mockup">
+    <div class="mockup-header">Direction 2: Top nav + data table — list-centric, Excel-like familiarity</div>
+    <div class="mockup-frame">
+      <div class="d2">
+        <div class="d2-topbar">
+          <span class="d2-logo">QuadOps</span>
+          <div class="d2-nav">
+            <span class="active">Fleet</span><span>Equipment</span><span>Personnel</span><span>CRM</span><span>Estimates</span>
+          </div>
+          <input class="d2-search" placeholder="Search..." readonly>
+        </div>
+        <div class="d2-main">
+          <div class="d2-breadcrumb">Fleet / Vehicles</div>
+          <table class="d2-table">
+            <thead><tr><th>Vehicle</th><th>Status</th><th>Renewal</th></tr></thead>
+            <tbody>
+              <tr><td>VAN-01</td><td><span class="badge badge-ok">Active</span></td><td>Jun 2025</td></tr>
+              <tr><td>TRK-02</td><td><span class="badge badge-ok">Active</span></td><td>Aug 2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="dir3" class="mockup">
+    <div class="mockup-header">Direction 3: Compact dashboard — main content + sidebar activity</div>
+    <div class="mockup-frame">
+      <div class="d3">
+        <div class="d3-header">
+          <span class="d3-logo">QuadOps</span>
+          <div class="d3-nav">
+            <span class="active">Fleet</span><span>Equipment</span><span>Personnel</span><span>CRM</span><span>Estimates</span>
+          </div>
+        </div>
+        <div class="d3-main">
+          <div class="d3-content">
+            <h3 style="margin:0 0 16px 0;font-size:1.1rem">Fleet overview</h3>
+            <p style="color:#64748b;font-size:0.9rem">Quick access to vehicles, renewals, and repairs. All in one place.</p>
+          </div>
+          <div class="d3-sidebar">
+            <h4>Quick actions</h4>
+            <div class="item"><span class="teal">Log repair</span></div>
+            <div class="item"><span class="teal">Add vehicle</span></div>
+            <div class="item">Renewals due (3)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="dir4" class="mockup">
+    <div class="mockup-header">Direction 4: Card-first — task cards and welcome hero</div>
+    <div class="mockup-frame">
+      <div class="d4">
+        <div class="d4-bar">
+          <span class="d4-logo">QuadOps</span>
+          <div class="d4-nav">
+            <span class="active">Fleet</span><span>Equipment</span><span>Personnel</span><span>CRM</span><span>Estimates</span>
+          </div>
+        </div>
+        <div class="d4-main">
+          <div class="d4-hero">
+            <h2>Welcome back</h2>
+            <p>Everything in one place. Fleet, equipment, personnel, CRM, and estimates.</p>
+          </div>
+          <div class="d4-grid">
+            <div class="d4-card"><h4>Fleet</h4><p>Manage vehicles</p></div>
+            <div class="d4-card"><h4>Equipment</h4><p>Track equipment</p></div>
+            <div class="d4-card"><h4>Personnel</h4><p>Safety & training</p></div>
+            <div class="d4-card"><h4>Estimates</h4><p>Create & track</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p style="padding: 24px; font-size: 0.9rem; color: #64748b; max-width: 1000px; margin: 0 auto;">Explore each direction. Consider: Which layout feels most intuitive? Which matches "everything in one place"? Which supports zero-thought navigation? You can pick one, combine elements, or request changes.</p>
+  <script>
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.mockup').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        document.getElementById('dir' + t.dataset.dir).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

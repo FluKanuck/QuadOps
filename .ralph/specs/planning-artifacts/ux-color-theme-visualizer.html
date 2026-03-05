@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadOps - Color Theme Options</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 24px; background: #f5f5f5; }
+    h1 { font-size: 1.5rem; margin: 0 0 8px 0; }
+    p { margin: 0 0 24px 0; color: #555; font-size: 0.9rem; }
+    .themes { display: flex; flex-wrap: wrap; gap: 24px; }
+    .theme-card { flex: 1; min-width: 280px; max-width: 400px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .theme-header { padding: 16px; font-weight: 600; color: white; }
+    .theme-header.theme-a { background: #1e3a5f; }
+    .theme-header.theme-b { background: #0d4f4f; }
+    .theme-header.theme-c { background: #2c3e50; }
+    .theme-body { padding: 16px; }
+    .swatch-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .swatch { width: 48px; height: 48px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.1); }
+    .swatch-label { font-size: 0.7rem; color: #666; margin-top: 4px; }
+    .ui-preview { margin-top: 16px; padding: 12px; background: #fafafa; border-radius: 6px; font-size: 0.85rem; }
+    .ui-preview .nav-item { display: inline-block; padding: 6px 12px; margin: 2px; border-radius: 4px; cursor: default; }
+    .ui-preview .btn { display: inline-block; padding: 8px 16px; border-radius: 4px; margin: 4px 4px 4px 0; font-size: 0.85rem; border: none; cursor: default; }
+    .ui-preview .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; margin-left: 4px; }
+    .ui-preview input { padding: 8px 12px; border-radius: 4px; border: 1px solid #ddd; font-size: 0.9rem; margin: 4px 0; width: 100%; max-width: 200px; }
+  </style>
+</head>
+<body>
+  <h1>QuadOps — Color Theme Options</h1>
+  <p>Explore these themes. Pick one that feels right for confidence, clarity, and ease. Open this file in a browser to compare.</p>
+  <div class="themes">
+    <!-- Theme A: Professional Blue -->
+    <div class="theme-card">
+      <div class="theme-header theme-a">A — Professional Blue</div>
+      <div class="theme-body" id="theme-a">
+        <div class="swatch-row">
+          <div><div class="swatch" style="background:#1e3a5f"></div><div class="swatch-label">Primary</div></div>
+          <div><div class="swatch" style="background:#3d6a9e"></div><div class="swatch-label">Primary light</div></div>
+          <div><div class="swatch" style="background:#22c55e"></div><div class="swatch-label">Success</div></div>
+          <div><div class="swatch" style="background:#eab308"></div><div class="swatch-label">Warning</div></div>
+          <div><div class="swatch" style="background:#ef4444"></div><div class="swatch-label">Error</div></div>
+        </div>
+        <div class="ui-preview">
+          <div><span class="nav-item" style="background:#1e3a5f;color:white">Fleet</span> <span class="nav-item" style="background:#e5e7eb;color:#374151">Equipment</span> <span class="nav-item" style="background:#e5e7eb;color:#374151">Personnel</span></div>
+          <input type="text" placeholder="Search records..." style="border-color:#cbd5e1">
+          <div style="margin-top:8px"><span class="btn" style="background:#1e3a5f;color:white">Save</span> <span class="btn" style="background:#e5e7eb;color:#374151">Cancel</span></div>
+          <div style="margin-top:8px"><span class="badge" style="background:#dcfce7;color:#166534">Active</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Theme B: Calm Teal -->
+    <div class="theme-card">
+      <div class="theme-header theme-b">B — Calm Teal</div>
+      <div class="theme-body" id="theme-b">
+        <div class="swatch-row">
+          <div><div class="swatch" style="background:#0d4f4f"></div><div class="swatch-label">Primary</div></div>
+          <div><div class="swatch" style="background:#0f766e"></div><div class="swatch-label">Primary light</div></div>
+          <div><div class="swatch" style="background:#059669"></div><div class="swatch-label">Success</div></div>
+          <div><div class="swatch" style="background:#d97706"></div><div class="swatch-label">Warning</div></div>
+          <div><div class="swatch" style="background:#dc2626"></div><div class="swatch-label">Error</div></div>
+        </div>
+        <div class="ui-preview">
+          <div><span class="nav-item" style="background:#0d4f4f;color:white">Fleet</span> <span class="nav-item" style="background:#e5e7eb;color:#374151">Equipment</span> <span class="nav-item" style="background:#e5e7eb;color:#374151">Personnel</span></div>
+          <input type="text" placeholder="Search records..." style="border-color:#cbd5e1">
+          <div style="margin-top:8px"><span class="btn" style="background:#0d4f4f;color:white">Save</span> <span class="btn" style="background:#e5e7eb;color:#374151">Cancel</span></div>
+          <div style="margin-top:8px"><span class="badge" style="background:#ccfbf1;color:#0f766e">Active</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Theme C: Neutral Slate -->
+    <div class="theme-card">
+      <div class="theme-header theme-c">C — Neutral Slate</div>
+      <div class="theme-body" id="theme-c">
+        <div class="swatch-row">
+          <div><div class="swatch" style="background:#2c3e50"></div><div class="swatch-label">Primary</div></div>
+          <div><div class="swatch" style="background:#475569"></div><div class="swatch-label">Primary light</div></div>
+          <div><div class="swatch" style="background:#16a34a"></div><div class="swatch-label">Success</div></div>
+          <div><div class="swatch" style="background:#ca8a04"></div><div class="swatch-label">Warning</div></div>
+          <div><div class="swatch" style="background:#b91c1c"></div><div class="swatch-label">Error</div></div>
+        </div>
+        <div class="ui-preview">
+          <div><span class="nav-item" style="background:#2c3e50;color:white">Fleet</span> <span class="nav-item" style="background:#e5e7eb;color:#374151">Equipment</span> <span class="nav-item" style="background:#e5e7eb;color:#374151">Personnel</span></div>
+          <input type="text" placeholder="Search records..." style="border-color:#cbd5e1">
+          <div style="margin-top:8px"><span class="btn" style="background:#2c3e50;color:white">Save</span> <span class="btn" style="background:#e5e7eb;color:#374151">Cancel</span></div>
+          <div style="margin-top:8px"><span class="badge" style="background:#e2e8f0;color:#334155">Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:24px;font-size:0.85rem;color:#666">All themes use WCAG AA–compliant foreground/background contrasts. Tell your UX agent which theme (A, B, or C) you prefer, or mix elements.</p>
+</body>
+</html>
